@@ -1,1 +1,14 @@
-
+name: Build MSI
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: dotnet tool install --global wix --version 5.0.2
+      - run: wix build installer/QtyByLayer.wxs -arch x64 -o out/QtyByLayer-x64.msi
+      - run: wix build installer/QtyByLayer.wxs -arch x86 -o out/QtyByLayer-x86.msi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: msi
+          path: out/*.msi
