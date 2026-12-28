@@ -1,1 +1,22 @@
-
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="Quantity By Layer" Manufacturer="Radwan Almsora" Version="1.0.0"
+           UpgradeCode="770E1060-00CA-4905-BB61-B2D9A06EA2D3" Scope="perMachine">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="ADSK" Name="Autodesk">
+        <Directory Id="PLUGINS" Name="ApplicationPlugins">
+          <Directory Id="BUNDLE" Name="QtyByLayer.bundle" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <Feature Id="Main">
+      <ComponentGroupRef Id="BundleFiles" />
+    </Feature>
+  </Package>
+  <Fragment>
+    <ComponentGroup Id="BundleFiles" Directory="BUNDLE">
+      <Files Include="..\QtyByLayer.bundle\**" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>
