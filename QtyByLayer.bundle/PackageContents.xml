@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ApplicationPackage SchemaVersion="1.0" AutodeskProduct="AutoCAD" ProductType="Application"
+  Name="Quantity By Layer" AppVersion="1.0.0" Author="RadwanAlmsora"
+  Description="Totals lengths and areas by layer, with CSV export."
+  Icon="./Contents/Resources/icon.png" Helpfile="./Contents/Help/help.html"
+  ProductCode="{426943FC-4468-4CDC-AB06-2E61D6E558F4}" UpgradeCode="{770E1060-00CA-4905-BB61-B2D9A06EA2D3}">
+  <CompanyDetails Name="YOUR NAME" Email="retwan.tech@gmail.com" />
+  <Components>
+    <RuntimeRequirements OS="Win32|Win64" Platform="AutoCAD*" SeriesMin="R19.0" />
+    <ComponentEntry AppName="QtyByLayer" AppType="Lisp" ModuleName="./Contents/QtyByLayer.lsp"
+      LoadOnAutoCADStartup="True">
+      <Commands GroupName="QTYBYLAYER">
+        <Command Global="QTYBYLAYER" Local="QTYBYLAYER" />
+      </Commands>
+    </ComponentEntry>
+  </Components>
+</ApplicationPackage>
